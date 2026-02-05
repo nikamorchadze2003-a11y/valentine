@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine 💖</title>
+
+<style>
+  body{
+    margin:0;
+    font-family:"Segoe UI", Arial, sans-serif;
+    background:linear-gradient(to bottom, #ff6a88, #ff99ac);
+    color:#fff;
+    text-align:center;
+    overflow:hidden;
+  }
+
+  .container{
+    max-width:500px;
+    margin:auto;
+    padding:30px 15px 50px;
+    position:relative;
+    z-index:2;
+  }
+
+  h1{
+    font-size:38px;
+    margin:20px 0 25px;
+  }
+
+  .photo{
+    width:260px;
+    height:260px;
+    object-fit:cover;
+    border-radius:25px;
+    border:4px solid #fff;
+    box-shadow:0 0 25px rgba(255,255,255,0.8);
+    margin-bottom:25px;
+  }
+
+  .btn{
+    width:90%;
+    max-width:260px;
+    padding:14px;
+    margin:8px auto;
+    font-size:17px;
+    border:none;
+    border-radius:30px;
+    background:#fff;
+    color:#ff4b6e;
+    cursor:pointer;
+    transition:0.3s;
+  }
+  .btn:hover{ background:#ff4b6e; color:#fff; }
+
+  .footer{
+    margin-top:25px;
+    font-size:14px;
+    opacity:0.9;
+  }
+
+  #musicBtn{ display:none; }
+
+  /* Hearts animation */
+  .heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:24px;
+    animation:floatUp 4s linear forwards;
+    pointer-events:none;
+    z-index:1;
+  }
+
+  @keyframes floatUp{
+    0%   { transform:translateY(0) scale(1);   opacity:1; }
+    100% { transform:translateY(-100vh) scale(1.8); opacity:0; }
+  }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <h1>Will you be my Valentine? 💘</h1>
+
+  <!-- PHOTO: must be in the same folder and named exactly "photo.jpg" -->
+  <img src="photo.jpg" class="photo" alt="My Love">
+
+  <!-- MUSIC BUTTON (only shown if autoplay fails) -->
+  <button class="btn" id="musicBtn" type="button">Play music 🎵</button>
+
+  <!-- AUDIO -->
+  <audio id="bgm" loop preload="auto" playsinline>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ANSWERS -->
+  <button class="btn" type="button" onclick="answerYes()">Yes, of course 😍</button>
+  <button class="btn" type="button" onclick="answerForever()">Yes, forever 💖</button>
+  <button class="btn" type="button" onclick="answerHugs()">I need more hugs 🫂</button>
+
+  <div class="footer">Made with ❤️ by Nikolozi</div>
+</div>
+
+<script>
+  var music = document.getElementById("bgm");
+  var musicBtn = document.getElementById("musicBtn");
+
+  function tryAutoplay(){
+    // play() returns a Promise in modern browsers
+    var p = music.play();
+    if (p && typeof p.then === "function") {
+      p.then(function(){
+        // autoplay succeeded → keep button hidden
+        musicBtn.style.display = "none";
+      }).catch(function(){
+        // autoplay blocked → show button for user gesture
+        musicBtn.style.display = "block";
+      });
+    } else {
+      // very old browser fallback
+      musicBtn.style.display = "block";
+    }
+  }
+
+  // Try autoplay on load
+  window.addEventListener("load", tryAutoplay);
+
+  // Manual play if blocked
+  musicBtn.addEventListener("click", function(){
+    var p = music.play();
+    if (p && typeof p.then === "function") {
+      p.then(function(){
+        musicBtn.style.display = "none";
+      }).catch(function(){
+        alert("Please unmute your device/tab and tap again ❤️");
+      });
+    } else {
+      musicBtn.style.display = "none";
+    }
+  });
+
+  function createHearts(){
+    for (var i = 0; i < 25; i++) {
+      var heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "❤️";
+      heart.style.left = (Math.random() * 100) + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+      heart.style.fontSize = (18 + Math.random() * 20) + "px";
+      document.body.appendChild(heart);
+
+      (function(h){
+        setTimeout(function(){ h.remove(); }, 5000);
+      })(heart);
+    }
+  }
+
+  function answerYes(){
+    createHearts();
+    alert("You just made me the happiest person 😍💖");
+  }
+
+  function answerForever(){
+    createHearts();
+    alert("Forever starts with you 💍💘 I love you endlessly!");
+  }
+
+  function answerHugs(){
+    createHearts();
+    alert("Come here 🤗 Unlimited hugs and kisses for you ❤️");
+  }
+</script>
+</body>
+</html>
